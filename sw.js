@@ -1,4 +1,4 @@
-const C="ahmed-combini-1795966576";
+const C="ahmed-combini-1795966925";
 const FILES=["./","index.html","d1.js","d2.js","manifest.webmanifest","icon.svg"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf("ahmed-combini-")===0&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
