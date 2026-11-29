@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>احمد كمبني</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="احمد كمبني">
+<style>
+:root{--bg:#ecf6f4;--card:#fff;--ink:#10302c;--muted:#5b6f6c;--a:#0f766e;--b:#2563eb;--grad:linear-gradient(135deg,#0f766e,#2563eb);--ok:#16a34a;--bad:#dc2626;--line:#e2ecea}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,'Segoe UI',Tahoma,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.7}
+header{background:var(--grad);color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px;box-shadow:0 6px 24px rgba(15,118,110,.25)}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.hrow{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px 60px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 10px rgba(16,48,44,.07)}
+.center{text-align:center}.small{font-size:12.5px;color:var(--muted)}
+.lec{display:flex;align-items:center;gap:12px;cursor:pointer}
+.lec .n{flex:0 0 40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.lec .t{flex:1}.lec .t b{display:block;font-size:15.5px}
+.lec.soon{opacity:.55;cursor:default}.lec.soon .n{background:#9ca3af}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--grad)}
+.pct{font-weight:800;color:var(--a);font-size:13px}
+.tabs{display:flex;gap:4px;margin:14px 0;position:sticky;top:6px;z-index:5}
+.tabs button{flex:1;border:0;background:#fff;color:var(--muted);border-radius:12px;padding:9px 0;font-size:11.5px;font-weight:700;box-shadow:0 2px 8px rgba(16,48,44,.08);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--grad);color:#fff}
+h3{margin:4px 0 8px;font-size:17px;color:var(--a)}
+.blk p{margin:6px 0}.blk ul{margin:6px 0;padding-inline-start:20px}
+.pill{display:inline-block;background:#e6f4f1;color:var(--a);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.btn{display:block;width:100%;border:0;background:var(--grad);color:#fff;border-radius:12px;padding:12px;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--a);border:2px solid var(--a)}
+.opt{display:block;width:100%;text-align:start;background:#f6fbfa;border:2px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;font-size:14.5px;color:var(--ink);cursor:pointer;font-family:inherit}
+.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.fb{margin-top:8px;padding:10px;border-radius:12px;font-size:14px}.fb.ok{background:#dcfce7}.fb.bad{background:#fee2e2}
+.docrow{display:flex;gap:10px;align-items:center}
+.docface{font-size:46px;line-height:1;flex:0 0 56px;text-align:center}
+.docbub{flex:1;background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600}
+.q{font-weight:800;font-size:16px;margin-top:10px}
+.fnav{display:flex;gap:8px;margin-top:10px}.fnav button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.fnav .yes{background:#dcfce7;color:#166534}.fnav .no{background:#fee2e2;color:#991b1b}
+.key{border-inline-start:4px solid var(--a);padding:4px 10px;margin:8px 0;background:#f6fbfa;border-radius:8px}
+.key b{color:var(--a)}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:12px;padding:10px;font-family:inherit;font-size:14px;direction:rtl}
+.score-big{font-size:42px;font-weight:900;color:var(--a)}
+.row{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+.stmt{font-size:16px;font-weight:600;background:#f6fbfa;border-radius:12px;padding:12px;margin:10px 0}
+.sec{margin-bottom:6px}.sec>summary{cursor:pointer;font-weight:800;color:var(--a);padding:6px 0}
+</style>
+</head>
+<body>
+<header><div class="hrow"><button class="back" id="bk" style="display:none" onclick="goHome()">↩ الرئيسية</button><div><h1>احمد كمبني</h1><p id="sub">إدارة المشتريات والمخازن · أ.د. علي عبد الله الحاكم</p></div></div></header>
+<div class="wrap"><div id="app"></div></div>
+<script src="d1.js?v=1795966576"></script><script src="d2.js?v=1795966576"></script>
+<script>
+const DATA=(window.D1||[]).concat(window.D2||[]);
+const KEY="ahmedcombini_v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function st(i){if(!S[i])S[i]={read:{},quizBest:0,quizAtt:0,recall:{},note:"",err:0,errN:0};return S[i]}
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+let cur=null,tab="learn",DR=null,ER=null,ri=0,rshown=false,rdeck=null;
+function prog(i){const d=DATA[i],s=st(i);if(!d.sections)return 0;
+ const rd=Object.keys(s.read).length,rc=Object.keys(s.recall).filter(k=>s.recall[k]).length;
+ const a=pct(rd,d.sections.length),b=s.quizAtt?s.quizBest:0,c=pct(rc,d.recall.length);
+ return Math.round((a+b+c)/3)}
+function goHome(){cur=null;render();window.scrollTo(0,0)}
+function goLec(i){cur=i;tab="learn";DR=null;ER=null;ri=0;rshown=false;rdeck=null;render();window.scrollTo(0,0)}
+function setTab(t){tab=t;DR=null;ER=null;ri=0;rshown=false;rdeck=null;render()}
+function home(){
+ const done=DATA.filter(d=>d.sections).length;
+ let tot=0,n=0;DATA.forEach((d,i)=>{if(d.sections){tot+=prog(i);n++}});
+ let h=`<div class="card center"><div class="small">التقدم الكلي</div><div class="score-big">${n?Math.round(tot/n):0}%</div><div class="small">${done} من ${DATA.length} فصل جاهز · الترتيب زي الكتاب</div></div>`;
+ DATA.forEach((d,i)=>{
+  if(d.sections){const p=prog(i);h+=`<div class="card lec" onclick="goLec(${i})"><div class="n">${i+1}</div><div class="t"><b>${d.title}</b><span class="small">${d.pages} · ${d.quiz.length} سؤال · ${d.recall.length} تسميع</span><div class="bar"><i style="width:${p}%"></i></div></div><div class="pct">${p}%</div></div>`}
+  else h+=`<div class="card lec soon"><div class="n">${i+1}</div><div class="t"><b>${d.title}</b><span class="small">${d.pages} · قريباً</span></div></div>`});
+ return h}
+function tabsHtml(){const t=[["learn","شرح"],["notes","نوت"],["quiz","😡 الدكتور"],["recall","تسميع"],["err","🕵️ الغلطة"],["prog","التقدم"]];
+ return `<div class="tabs">`+t.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join("")+`</div>`}
+/* learn */
+function learn(i){const d=DATA[i],s=st(i);
+ let h=`<div class="card"><h3>${d.title}</h3><div class="small">${d.pages}</div></div>`;
+ d.sections.forEach((sec,k)=>{
+  h+=`<details class="card sec" ${k===0?'open':''} ontoggle="if(this.open){markRead(${i},${k})}"><summary>${k+1}. ${sec.t}${s.read[k]?' ✅':''}</summary><div class="blk">${sec.h}</div></details>`});
+ return h}
+function markRead(i,k){const s=st(i);if(!s.read[k]){s.read[k]=1;save()}}
+/* notes */
+function notes(i){const d=DATA[i],s=st(i);
+ let h=`<div class="card"><h3>نقاط المحاضرة</h3><div class="small">أهم المصطلحات والنقاط في سطر</div>`;
+ d.flash.forEach(c=>{h+=`<div class="key"><b>${c.f}</b><br>${c.b}</div>`});
+ h+=`</div><div class="card"><h3>ملاحظاتي</h3><textarea id="nt" placeholder="اكتب ملاحظاتك هنا..." oninput="saveNote(${i},this.value)">${(s.note||"").replace(/</g,"&lt;")}</textarea><div class="small">بتتحفظ تلقائي على جهازك.</div></div>`;
+ return h}
+function saveNote(i,v){st(i).note=v;save()}
+/* doctor */
+const LN={
+ open:["اقعد. هنشوف مذاكرتك. ومتبتسمش.","أنا مش غضبان، ده شكلي العادي.","جاهز؟ الأسئلة سهلة، لو كنت ذاكرت."],
+ right:["صح... ماتتعودش على المدح ده.","أيوه كده! كنت هتسمع مني لو غلطت.","إجابة محترمة. أنا مصدوم زيك.","تمام. بس لسه مش مبسوط.","حلو. اهدى بقى مفيش داعي تتفاخر."],
+ wrong:["الاختيار ده مالوش علاقة بالكتاب، دوست وإنت نايم؟","ده مش غلط بس، ده اختراع جديد في علم المشتريات!","لو الإجابة دي اتعرضت على لجنة العطاءات هيلغوا المناقصة.","الكتاب بيقول عكس كده. فتحته؟","الإجابة دي خدت وقت وطلعت غلط. إنجاز."],
+ next:["الي بعده. اتعدل في قعدتك.","كمّل، ولا تبصلي كده.","سؤال جديد، فرصة جديدة تغلط فيها."],
+ melt:["استنى... تالت صح ورا بعض؟ إنت بتعمل إيه؟","رابعة صح؟! كنت فاتح الكتاب تحت الترابيزة؟","خامسة! إنت غشيت! ورّيني إيدك!","سادسة... حد يطلبلي الإسعاف."],
+ angry:["غلطتين ورا بعض؟ أنا بدأت أتعصب! 😤","تلاتة غلط ورا بعض!! أنا هتجنن 🤬","أربعة؟! مفيش فايدة فيك!!! 👹","كل غلطة بتقصّر عمري 💀"],
+ fin:{top:["عدّيت بتفوق. حاسس إنك اتجهزت؟ أنا مبسوط على غير العادة.","نتيجة ممتازة. هضطر أغيّر رأيي فيك. شوية. 😤"],pass:["عدّيت. مش وحش، بس مش هقولك برافو.","نتيجة مقبولة. ذاكر كمان شوية."],low:["دي نتيجة؟ ارجع للكتاب واقراه، مش تتفرج عليه.","مستواك محتاج صلاة ومذاكرة."],zero:["صفر؟ ده إنجاز بحد ذاته. تعالى بكرة."]}};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const MOOD=["😡","😠","😐","🙂","😊"],ANG=["😏","😈","🤬","👹","💀"],MELTF=["😳","🤨","😤","🤯","😵‍💫"];
+function doc(i){const d=DATA[i];
+ if(!DR){DR={q:shuf(d.quiz).slice(0,10),k:0,mood:1,pts:0,sel:null,lock:false,say:pk(LN.open),done:false,streak:0,wrun:0,face:null,miss:[]}}
+ if(DR.done){const r=DR.pts/DR.q.length,c=r>=.85?"top":r>=.6?"pass":r>=.3?"low":"zero";
+  let h=`<div class="card center"><div style="font-size:54px">${r>=.6?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><div class="docbub" style="margin:10px 0">${pk(LN.fin[c])}</div><p class="small">شخصية كوميدية مش دكتور حقيقي، والروست على الإجابة بس.</p>`;
+  if(DR.miss.length){h+=`<h3>اللي غلطت فيه</h3>`;DR.miss.forEach(m=>{h+=`<div class="key"><b>${m.q}</b><br>✅ ${m.o[m.a]}<br><span class="small">${m.w||""}</span></div>`})}
+  return h+`<button class="btn" onclick="DR=null;render()">جولة جديدة</button></div>`}
+ const it=DR.q[DR.k];
+ let h=`<div class="card"><div class="docrow"><div class="docface">${DR.face||MOOD[DR.mood]}</div><div class="docbub">${DR.say}</div></div><div class="small" style="margin-top:6px">سؤال ${DR.k+1}/${DR.q.length}</div><div class="q">${it.q}</div>`;
+ it.o.forEach((op,j)=>{let c="opt";if(DR.lock){if(j===it.a)c+=" ok";else if(j===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="docAns(${i},${j})">${op}</button>`});
+ if(DR.lock){const ok=DR.sel===it.a;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ صح":"❌ مش كده"} ${it.w||""}</div><button class="btn" onclick="docNext(${i})">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
+ return h+`</div>`}
+function docAns(i,j){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=j===it.a;DR.lock=true;DR.sel=j;
+ if(ok){DR.pts++;DR.mood=Math.min(4,DR.mood+1);DR.streak++;DR.wrun=0}else{DR.mood=Math.max(0,DR.mood-1);DR.streak=0;DR.wrun++;DR.miss.push(it)}
+ DR.face=null;
+ if(ok&&DR.streak>=3){const m=Math.min(DR.streak-3,3);DR.say=LN.melt[m];DR.face=MELTF[m]}
+ else if(ok)DR.say=pk(LN.right);
+ else{DR.face=ANG[Math.min(DR.wrun,5)-1];DR.say=DR.wrun>=2?LN.angry[Math.min(DR.wrun-2,3)]:pk(LN.wrong)}
+ render()}
+function docNext(i){DR.k++;DR.lock=false;DR.sel=null;
+ if(DR.k>=DR.q.length){DR.done=true;const s=st(i),p=pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++;save()}
+ else{DR.say=pk(LN.next);if(DR.streak<3)DR.face=null}
+ render();window.scrollTo(0,0)}
+/* recall */
+function recall(i){const d=DATA[i],s=st(i);if(!rdeck)rdeck=shuf(d.recall.map((c,k)=>k));
+ const done=Object.keys(s.recall).filter(k=>s.recall[k]).length;
+ if(ri>=rdeck.length)return `<div class="card center"><div style="font-size:48px">🎯</div><h3>خلصت الجولة</h3><p>جاوبت صح على ${done}/${d.recall.length}.</p><button class="btn" onclick="ri=0;rshown=false;rdeck=null;render()">ابدأ من جديد</button></div>`;
+ const c=d.recall[rdeck[ri]];
+ let h=`<div class="card"><div class="small">تسميع ${ri+1}/${rdeck.length} · صح ${done}/${d.recall.length}</div><div class="q">${c.q}</div>`;
+ if(rshown)h+=`<div class="key" style="margin-top:10px"><b>الإجابة النموذجية</b><br>${c.a}</div><div class="fnav"><button class="no" onclick="recAns(${i},false)">غلط / مش متأكد</button><button class="yes" onclick="recAns(${i},true)">عرفتها</button></div>`;
+ else h+=`<p class="small">جاوب من دماغك الأول، وبعدين اعرض الإجابة.</p><button class="btn ghost" onclick="rshown=true;render()">اعرض الإجابة</button>`;
+ return h+`</div>`}
+function recAns(i,ok){const s=st(i);s.recall[rdeck[ri]]=ok;save();ri++;rshown=false;render()}
+/* mistake */
+function err(i){const d=DATA[i];if(!d.err||d.err.length<2)return `<div class="card center">مفيش جمل كفاية للعبة دي في الفصل ده.</div>`;
+ if(!ER){ER={it:shuf(d.err).slice(0,10).map(e=>({e:e,show:Math.random()<.5?"bad":"ok"})),k:0,score:0,ans:null,done:false}}
+ if(ER.done)return `<div class="card center"><div style="font-size:48px">🕵️</div><div class="score-big">${ER.score}/${ER.it.length}</div><p>كل جملة كانت إما صحيحة أو فيها معلومة متغيرة من الكتاب.</p><button class="btn" onclick="ER=null;render()">جولة جديدة</button></div>`;
+ const x=ER.it[ER.k],txt=x.e[x.show];
+ let h=`<div class="card"><div class="small">جملة ${ER.k+1}/${ER.it.length}</div><div class="stmt">${txt}</div>`;
+ if(ER.ans===null)h+=`<div class="fnav"><button class="yes" onclick="errAns(${i},false)">✅ سليمة</button><button class="no" onclick="errAns(${i},true)">🕵️ فيها غلطة</button></div>`;
+ else{const isBad=x.show==="bad",ok=ER.ans===isBad;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ برافو":"❌ لا"} ${isBad?"الجملة كان فيها غلطة. الصح:":"الجملة كانت سليمة:"}<br><b>${x.e.ok}</b></div><button class="btn" onclick="errNext(${i})">${ER.k>=ER.it.length-1?"النتيجة":"التالي"}</button>`}
+ return h+`</div>`}
+function errAns(i,say){const x=ER.it[ER.k];ER.ans=say;if(say===(x.show==="bad"))ER.score++;render()}
+function errNext(i){const s=st(i);ER.k++;ER.ans=null;if(ER.k>=ER.it.length){ER.done=true;s.err=Math.max(s.err||0,pct(ER.score,ER.it.length));s.errN=(s.errN||0)+1;save()}render();window.scrollTo(0,0)}
+/* progress */
+function progView(i){const d=DATA[i],s=st(i);
+ const rd=Object.keys(s.read).length,rc=Object.keys(s.recall).filter(k=>s.recall[k]).length;
+ const rows=[["أقسام الشرح اللي فتحتها",rd,d.sections.length,""],["أفضل نتيجة مع الدكتور",s.quizBest,100,"%"],["تسميع صح",rc,d.recall.length,""],["أفضل نتيجة في الغلطة",s.err||0,100,"%"]];
+ let h=`<div class="card"><h3>تقدمك في الفصل</h3><div class="center"><div class="score-big">${prog(i)}%</div></div>`;
+ rows.forEach(r=>{h+=`<div class="row"><span>${r[0]}</span><b>${r[1]}${r[3]||" / "+r[2]}</b></div><div class="bar"><i style="width:${pct(r[1],r[2])}%"></i></div>`});
+ return h+`<button class="btn ghost" onclick="resetProg(${i})">صفّر تقدم الفصل</button></div>`}
+function resetProg(i){if(confirm("تصفير التقدم؟")){const n=S[i]&&S[i].note;S[i]={read:{},quizBest:0,quizAtt:0,recall:{},note:n||"",err:0,errN:0};save();render()}}
+function render(){const app=$("#app");$("#bk").style.display=cur===null?"none":"";
+ if(cur===null){$("#sub").textContent="إدارة المشتريات والمخازن · أ.د. علي عبد الله الحاكم";app.innerHTML=home();return}
+ $("#sub").textContent=DATA[cur].title;
+ let b="";if(tab==="learn")b=learn(cur);else if(tab==="notes")b=notes(cur);else if(tab==="quiz")b=doc(cur);else if(tab==="recall")b=recall(cur);else if(tab==="err")b=err(cur);else b=progView(cur);
+ app.innerHTML=tabsHtml()+b}
+render();
+(function(){const h=location.hash.slice(1);if(!h)return;const p=h.split('/');const i=+p[0];if(isNaN(i)||!DATA[i]||!DATA[i].sections)return;goLec(i);if(p[1])setTab(p[1]);
+ if(p[1]==='quiz'&&p[2]){for(const c of p[2].split(',')){if(c==='r'){docAns(i,DR.q[DR.k].a)}else if(c==='w'){docAns(i,(DR.q[DR.k].a+1)%4)}else if(c==='n'){docNext(i)}}}
+ if(p[1]==='recall'&&p[2]==='show'){rshown=true;render()}
+ if(p[1]==='err'&&p[2]==='a'){errAns(i,true)}
+ if(p[1]==='learn'&&p[2]){const d=document.querySelectorAll('details')[+p[2]];if(d){d.open=true}}})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js?v=1795966576").then(function(r){r.update()}).catch(function(){});var rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(rl)return;rl=1;if(window.__hadSW)location.reload()});window.__hadSW=!!navigator.serviceWorker.controller}</script></body></html>
