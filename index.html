@@ -57,9 +57,9 @@ textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:
 <body>
 <header><div class="hrow"><button class="back" id="bk" style="display:none" onclick="goHome()">↩ الرئيسية</button><div><h1>احمد كمبني</h1><p id="sub">إدارة المشتريات والمخازن · أ.د. علي عبد الله الحاكم</p></div></div></header>
 <div class="wrap"><div id="app"></div></div>
-<script src="d1.js?v=1795966925"></script><script src="d2.js?v=1795966925"></script>
+<script src="d01.js?v=1795969279"></script><script src="d02.js?v=1795969279"></script><script src="d03.js?v=1795969279"></script><script src="d04.js?v=1795969279"></script><script src="d05.js?v=1795969279"></script><script src="d06.js?v=1795969279"></script><script src="d07.js?v=1795969279"></script><script src="d08.js?v=1795969279"></script><script src="d09.js?v=1795969279"></script><script src="d10.js?v=1795969279"></script><script src="d11.js?v=1795969279"></script><script src="d12.js?v=1795969279"></script><script src="d13.js?v=1795969279"></script><script src="d14.js?v=1795969279"></script><script src="d15.js?v=1795969279"></script><script src="d16.js?v=1795969279"></script>
 <script>
-const DATA=(window.D1||[]).concat(window.D2||[]);
+const DATA=Array.from({length:16},(_,i)=>(window.DC||{})[i+1]);
 const KEY="ahmedcombini_v1";
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -78,12 +78,12 @@ function setTab(t){tab=t;DR=null;ER=null;ri=0;rshown=false;rdeck=null;render()}
 function home(){
  const done=DATA.filter(d=>d.sections).length;
  let tot=0,n=0;DATA.forEach((d,i)=>{if(d.sections){tot+=prog(i);n++}});
- let h=`<div class="card center"><div class="small">التقدم الكلي</div><div class="score-big">${n?Math.round(tot/n):0}%</div><div class="small">${done} من ${DATA.length} فصل جاهز · الترتيب زي الكتاب</div></div>`;
+ let h=`<div class="card center"><div class="small">التقدم الكلي</div><div class="score-big">${n?Math.round(tot/n):0}%</div><div class="small">${done} من ${DATA.length} فصل جاهز · الترتيب كما في الكتاب</div></div>`;
  DATA.forEach((d,i)=>{
   if(d.sections){const p=prog(i);h+=`<div class="card lec" onclick="goLec(${i})"><div class="n">${i+1}</div><div class="t"><b>${d.title}</b><span class="small">${d.pages} · ${d.quiz.length} سؤال · ${d.recall.length} تسميع</span><div class="bar"><i style="width:${p}%"></i></div></div><div class="pct">${p}%</div></div>`}
   else h+=`<div class="card lec soon"><div class="n">${i+1}</div><div class="t"><b>${d.title}</b><span class="small">${d.pages} · قريباً</span></div></div>`});
  return h}
-function tabsHtml(){const t=[["learn","شرح"],["notes","نوت"],["quiz","😡 الدكتور"],["recall","تسميع"],["err","🕵️ الغلطة"],["prog","التقدم"]];
+function tabsHtml(){const t=[["learn","شرح"],["notes","ملاحظات"],["quiz","😡 الدكتور"],["recall","تسميع"],["err","🕵️ الخطأ"],["prog","التقدم"]];
  return `<div class="tabs">`+t.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join("")+`</div>`}
 /* learn */
 function learn(i){const d=DATA[i],s=st(i);
@@ -94,32 +94,32 @@ function learn(i){const d=DATA[i],s=st(i);
 function markRead(i,k){const s=st(i);if(!s.read[k]){s.read[k]=1;save()}}
 /* notes */
 function notes(i){const d=DATA[i],s=st(i);
- let h=`<div class="card"><h3>نقاط المحاضرة</h3><div class="small">أهم المصطلحات والنقاط في سطر</div>`;
+ let h=`<div class="card"><h3>نقاط المحاضرة</h3><div class="small">أهم المصطلحات والنقاط في سطر واحد</div>`;
  d.flash.forEach(c=>{h+=`<div class="key"><b>${c.f}</b><br>${c.b}</div>`});
- h+=`</div><div class="card"><h3>ملاحظاتي</h3><textarea id="nt" placeholder="اكتب ملاحظاتك هنا..." oninput="saveNote(${i},this.value)">${(s.note||"").replace(/</g,"&lt;")}</textarea><div class="small">بتتحفظ تلقائي على جهازك.</div></div>`;
+ h+=`</div><div class="card"><h3>ملاحظاتي</h3><textarea id="nt" placeholder="اكتب ملاحظاتك هنا..." oninput="saveNote(${i},this.value)">${(s.note||"").replace(/</g,"&lt;")}</textarea><div class="small">تُحفظ تلقائياً على جهازك.</div></div>`;
  return h}
 function saveNote(i,v){st(i).note=v;save()}
 /* doctor */
 const LN={
- open:["اقعد. هنشوف مذاكرتك. ومتبتسمش.","أنا مش غضبان، ده شكلي العادي.","جاهز؟ الأسئلة سهلة، لو كنت ذاكرت."],
- right:["صح... ماتتعودش على المدح ده.","أيوه كده! كنت هتسمع مني لو غلطت.","إجابة محترمة. أنا مصدوم زيك.","تمام. بس لسه مش مبسوط.","حلو. اهدى بقى مفيش داعي تتفاخر."],
- wrong:["الاختيار ده مالوش علاقة بالكتاب، دوست وإنت نايم؟","ده مش غلط بس، ده اختراع جديد في علم المشتريات!","لو الإجابة دي اتعرضت على لجنة العطاءات هيلغوا المناقصة.","الكتاب بيقول عكس كده. فتحته؟","الإجابة دي خدت وقت وطلعت غلط. إنجاز."],
- next:["الي بعده. اتعدل في قعدتك.","كمّل، ولا تبصلي كده.","سؤال جديد، فرصة جديدة تغلط فيها."],
- melt:["استنى... تالت صح ورا بعض؟ إنت بتعمل إيه؟","رابعة صح؟! كنت فاتح الكتاب تحت الترابيزة؟","خامسة! إنت غشيت! ورّيني إيدك!","سادسة... حد يطلبلي الإسعاف."],
- angry:["غلطتين ورا بعض؟ أنا بدأت أتعصب! 😤","تلاتة غلط ورا بعض!! أنا هتجنن 🤬","أربعة؟! مفيش فايدة فيك!!! 👹","كل غلطة بتقصّر عمري 💀"],
- fin:{top:["عدّيت بتفوق. حاسس إنك اتجهزت؟ أنا مبسوط على غير العادة.","نتيجة ممتازة. هضطر أغيّر رأيي فيك. شوية. 😤"],pass:["عدّيت. مش وحش، بس مش هقولك برافو.","نتيجة مقبولة. ذاكر كمان شوية."],low:["دي نتيجة؟ ارجع للكتاب واقراه، مش تتفرج عليه.","مستواك محتاج صلاة ومذاكرة."],zero:["صفر؟ ده إنجاز بحد ذاته. تعالى بكرة."]}};
+ open:["تفضّل بالجلوس. سنراجع مذاكرتك الآن، ولا تبتسم.","أنا لست غاضباً، هذا هو شكلي المعتاد.","هل أنت مستعد؟ الأسئلة سهلة إن كنت قد ذاكرت."],
+ right:["صحيح... لا تتعوّد على هذا المديح.","أحسنت! كنت ستسمع مني الكثير لو أخطأت.","إجابة محترمة. أنا مصدوم مثلك.","حسناً. لكنني ما زلت غير راضٍ.","جيد. اهدأ، لا داعي للتفاخر."],
+ wrong:["هذا الاختيار لا علاقة له بالكتاب. هل ذاكرت وأنت نائم؟","هذا ليس خطأً فحسب، بل اختراع جديد في علم المشتريات!","لو عُرضت هذه الإجابة على لجنة العطاءات لألغَوا المناقصة.","الكتاب يقول عكس ذلك. هل فتحته؟","هذه الإجابة أخذت وقتاً وانتهت بالخطأ. إنجاز حقاً."],
+ next:["السؤال التالي. اعتدل في جلستك.","تابع، ولا تنظر إليّ هكذا.","سؤال جديد، وفرصة جديدة لترتكب خطأً."],
+ melt:["مهلاً... ثلاث إجابات صحيحة متتالية؟ ماذا تفعل؟","أربع متتالية؟! هل فتحت الكتاب تحت الطاولة؟","خمس! لقد غششت! أرني يديك!","ست... ليتصل أحدكم بالإسعاف."],
+ angry:["خطآن متتاليان؟ بدأت أغضب! 😤","ثلاثة أخطاء متتالية!! سأجن 🤬","أربعة؟! لا فائدة منك!!! 👹","كل خطأ يقصّر عمري 💀"],
+ fin:{top:["نجحت بتفوق. هل تشعر أنك أصبحت جاهزاً؟ أنا سعيد على غير العادة.","نتيجة ممتازة. سأضطر إلى تغيير رأيي فيك قليلاً. 😤"],pass:["نجحت. لا بأس، لكنني لن أقول لك برافو.","نتيجة مقبولة. زد مذاكرتك قليلاً."],low:["هذه نتيجة؟ ارجع إلى الكتاب واقرأه، لا تكتفِ بالتفرج عليه.","مستواك يحتاج إلى دعاء ومذاكرة."],zero:["صفر؟ هذا إنجاز في حد ذاته. عُد غداً."]}};
 const pk=a=>a[Math.floor(Math.random()*a.length)];
 const MOOD=["😡","😠","😐","🙂","😊"],ANG=["😏","😈","🤬","👹","💀"],MELTF=["😳","🤨","😤","🤯","😵‍💫"];
 function doc(i){const d=DATA[i];
  if(!DR){DR={q:shuf(d.quiz).slice(0,10),k:0,mood:1,pts:0,sel:null,lock:false,say:pk(LN.open),done:false,streak:0,wrun:0,face:null,miss:[]}}
  if(DR.done){const r=DR.pts/DR.q.length,c=r>=.85?"top":r>=.6?"pass":r>=.3?"low":"zero";
-  let h=`<div class="card center"><div style="font-size:54px">${r>=.6?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><div class="docbub" style="margin:10px 0">${pk(LN.fin[c])}</div><p class="small">شخصية كوميدية مش دكتور حقيقي، والروست على الإجابة بس.</p>`;
-  if(DR.miss.length){h+=`<h3>اللي غلطت فيه</h3>`;DR.miss.forEach(m=>{h+=`<div class="key"><b>${m.q}</b><br>✅ ${m.o[m.a]}<br><span class="small">${m.w||""}</span></div>`})}
+  let h=`<div class="card center"><div style="font-size:54px">${r>=.6?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><div class="docbub" style="margin:10px 0">${pk(LN.fin[c])}</div><p class="small">شخصية كوميدية وليست طبيباً حقيقياً، والسخرية على الإجابة فقط.</p>`;
+  if(DR.miss.length){h+=`<h3>ما أخطأت فيه</h3>`;DR.miss.forEach(m=>{h+=`<div class="key"><b>${m.q}</b><br>✅ ${m.o[m.a]}<br><span class="small">${m.w||""}</span></div>`})}
   return h+`<button class="btn" onclick="DR=null;render()">جولة جديدة</button></div>`}
  const it=DR.q[DR.k];
  let h=`<div class="card"><div class="docrow"><div class="docface">${DR.face||MOOD[DR.mood]}</div><div class="docbub">${DR.say}</div></div><div class="small" style="margin-top:6px">سؤال ${DR.k+1}/${DR.q.length}</div><div class="q">${it.q}</div>`;
  it.o.forEach((op,j)=>{let c="opt";if(DR.lock){if(j===it.a)c+=" ok";else if(j===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="docAns(${i},${j})">${op}</button>`});
- if(DR.lock){const ok=DR.sel===it.a;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ صح":"❌ مش كده"} ${it.w||""}</div><button class="btn" onclick="docNext(${i})">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
+ if(DR.lock){const ok=DR.sel===it.a;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ صح":"❌ غير صحيح"} ${it.w||""}</div><button class="btn" onclick="docNext(${i})">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
 function docAns(i,j){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=j===it.a;DR.lock=true;DR.sel=j;
  if(ok){DR.pts++;DR.mood=Math.min(4,DR.mood+1);DR.streak++;DR.wrun=0}else{DR.mood=Math.max(0,DR.mood-1);DR.streak=0;DR.wrun++;DR.miss.push(it)}
@@ -135,32 +135,32 @@ function docNext(i){DR.k++;DR.lock=false;DR.sel=null;
 /* recall */
 function recall(i){const d=DATA[i],s=st(i);if(!rdeck)rdeck=shuf(d.recall.map((c,k)=>k));
  const done=Object.keys(s.recall).filter(k=>s.recall[k]).length;
- if(ri>=rdeck.length)return `<div class="card center"><div style="font-size:48px">🎯</div><h3>خلصت الجولة</h3><p>جاوبت صح على ${done}/${d.recall.length}.</p><button class="btn" onclick="ri=0;rshown=false;rdeck=null;render()">ابدأ من جديد</button></div>`;
+ if(ri>=rdeck.length)return `<div class="card center"><div style="font-size:48px">🎯</div><h3>انتهت الجولة</h3><p>أجبت صحيحاً عن ${done}/${d.recall.length}.</p><button class="btn" onclick="ri=0;rshown=false;rdeck=null;render()">ابدأ من جديد</button></div>`;
  const c=d.recall[rdeck[ri]];
  let h=`<div class="card"><div class="small">تسميع ${ri+1}/${rdeck.length} · صح ${done}/${d.recall.length}</div><div class="q">${c.q}</div>`;
- if(rshown)h+=`<div class="key" style="margin-top:10px"><b>الإجابة النموذجية</b><br>${c.a}</div><div class="fnav"><button class="no" onclick="recAns(${i},false)">غلط / مش متأكد</button><button class="yes" onclick="recAns(${i},true)">عرفتها</button></div>`;
- else h+=`<p class="small">جاوب من دماغك الأول، وبعدين اعرض الإجابة.</p><button class="btn ghost" onclick="rshown=true;render()">اعرض الإجابة</button>`;
+ if(rshown)h+=`<div class="key" style="margin-top:10px"><b>الإجابة النموذجية</b><br>${c.a}</div><div class="fnav"><button class="no" onclick="recAns(${i},false)">خطأ / غير متأكد</button><button class="yes" onclick="recAns(${i},true)">عرفتها</button></div>`;
+ else h+=`<p class="small">أجب من ذاكرتك أولاً، ثم اعرض الإجابة.</p><button class="btn ghost" onclick="rshown=true;render()">اعرض الإجابة</button>`;
  return h+`</div>`}
 function recAns(i,ok){const s=st(i);s.recall[rdeck[ri]]=ok;save();ri++;rshown=false;render()}
 /* mistake */
-function err(i){const d=DATA[i];if(!d.err||d.err.length<2)return `<div class="card center">مفيش جمل كفاية للعبة دي في الفصل ده.</div>`;
+function err(i){const d=DATA[i];if(!d.err||d.err.length<2)return `<div class="card center">لا توجد جمل كافية لهذه اللعبة في هذا الفصل.</div>`;
  if(!ER){ER={it:shuf(d.err).slice(0,10).map(e=>({e:e,show:Math.random()<.5?"bad":"ok"})),k:0,score:0,ans:null,done:false}}
- if(ER.done)return `<div class="card center"><div style="font-size:48px">🕵️</div><div class="score-big">${ER.score}/${ER.it.length}</div><p>كل جملة كانت إما صحيحة أو فيها معلومة متغيرة من الكتاب.</p><button class="btn" onclick="ER=null;render()">جولة جديدة</button></div>`;
+ if(ER.done)return `<div class="card center"><div style="font-size:48px">🕵️</div><div class="score-big">${ER.score}/${ER.it.length}</div><p>كل جملة إما صحيحة أو فيها معلومة غُيّرت عن الكتاب.</p><button class="btn" onclick="ER=null;render()">جولة جديدة</button></div>`;
  const x=ER.it[ER.k],txt=x.e[x.show];
  let h=`<div class="card"><div class="small">جملة ${ER.k+1}/${ER.it.length}</div><div class="stmt">${txt}</div>`;
- if(ER.ans===null)h+=`<div class="fnav"><button class="yes" onclick="errAns(${i},false)">✅ سليمة</button><button class="no" onclick="errAns(${i},true)">🕵️ فيها غلطة</button></div>`;
- else{const isBad=x.show==="bad",ok=ER.ans===isBad;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ برافو":"❌ لا"} ${isBad?"الجملة كان فيها غلطة. الصح:":"الجملة كانت سليمة:"}<br><b>${x.e.ok}</b></div><button class="btn" onclick="errNext(${i})">${ER.k>=ER.it.length-1?"النتيجة":"التالي"}</button>`}
+ if(ER.ans===null)h+=`<div class="fnav"><button class="yes" onclick="errAns(${i},false)">✅ سليمة</button><button class="no" onclick="errAns(${i},true)">🕵️ فيها خطأ</button></div>`;
+ else{const isBad=x.show==="bad",ok=ER.ans===isBad;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ برافو":"❌ خطأ"} ${isBad?"الجملة كان فيها خطأ. الصح:":"كانت الجملة سليمة:"}<br><b>${x.e.ok}</b></div><button class="btn" onclick="errNext(${i})">${ER.k>=ER.it.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
 function errAns(i,say){const x=ER.it[ER.k];ER.ans=say;if(say===(x.show==="bad"))ER.score++;render()}
 function errNext(i){const s=st(i);ER.k++;ER.ans=null;if(ER.k>=ER.it.length){ER.done=true;s.err=Math.max(s.err||0,pct(ER.score,ER.it.length));s.errN=(s.errN||0)+1;save()}render();window.scrollTo(0,0)}
 /* progress */
 function progView(i){const d=DATA[i],s=st(i);
  const rd=Object.keys(s.read).length,rc=Object.keys(s.recall).filter(k=>s.recall[k]).length;
- const rows=[["أقسام الشرح اللي فتحتها",rd,d.sections.length,""],["أفضل نتيجة مع الدكتور",s.quizBest,100,"%"],["تسميع صح",rc,d.recall.length,""],["أفضل نتيجة في الغلطة",s.err||0,100,"%"]];
+ const rows=[["أقسام الشرح التي فتحتها",rd,d.sections.length,""],["أفضل نتيجة مع الدكتور",s.quizBest,100,"%"],["تسميع صح",rc,d.recall.length,""],["أفضل نتيجة في الخطأ",s.err||0,100,"%"]];
  let h=`<div class="card"><h3>تقدمك في الفصل</h3><div class="center"><div class="score-big">${prog(i)}%</div></div>`;
  rows.forEach(r=>{h+=`<div class="row"><span>${r[0]}</span><b>${r[1]}${r[3]||" / "+r[2]}</b></div><div class="bar"><i style="width:${pct(r[1],r[2])}%"></i></div>`});
  return h+`<button class="btn ghost" onclick="resetProg(${i})">صفّر تقدم الفصل</button></div>`}
-function resetProg(i){if(confirm("تصفير التقدم؟")){const n=S[i]&&S[i].note;S[i]={read:{},quizBest:0,quizAtt:0,recall:{},note:n||"",err:0,errN:0};save();render()}}
+function resetProg(i){if(confirm("هل تريد تصفير التقدم؟")){const n=S[i]&&S[i].note;S[i]={read:{},quizBest:0,quizAtt:0,recall:{},note:n||"",err:0,errN:0};save();render()}}
 function render(){const app=$("#app");$("#bk").style.display=cur===null?"none":"";
  if(cur===null){$("#sub").textContent="إدارة المشتريات والمخازن · أ.د. علي عبد الله الحاكم";app.innerHTML=home();return}
  $("#sub").textContent=DATA[cur].title;
@@ -173,4 +173,4 @@ render();
  if(p[1]==='err'&&p[2]==='a'){errAns(i,true)}
  if(p[1]==='learn'&&p[2]){const d=document.querySelectorAll('details')[+p[2]];if(d){d.open=true}}})();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js?v=1795966925").then(function(r){r.update()}).catch(function(){});var rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(rl)return;rl=1;if(window.__hadSW)location.reload()});window.__hadSW=!!navigator.serviceWorker.controller}</script></body></html>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js?v=1795969279").then(function(r){r.update()}).catch(function(){});var rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(rl)return;rl=1;if(window.__hadSW)location.reload()});window.__hadSW=!!navigator.serviceWorker.controller}</script></body></html>
