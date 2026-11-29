@@ -51,13 +51,14 @@ textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:
 .score-big{font-size:42px;font-weight:900;color:var(--a)}
 .row{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
 .stmt{font-size:16px;font-weight:600;background:#f6fbfa;border-radius:12px;padding:12px;margin:10px 0}
+.docface.melt{animation:wob .5s infinite alternate}.docface.glee{animation:bnc .6s infinite alternate}@keyframes wob{to{transform:rotate(8deg) scale(1.08)}}@keyframes bnc{to{transform:translateY(-5px)}}
 .sec{margin-bottom:6px}.sec>summary{cursor:pointer;font-weight:800;color:var(--a);padding:6px 0}
 </style>
 </head>
 <body>
 <header><div class="hrow"><button class="back" id="bk" style="display:none" onclick="goHome()">↩ الرئيسية</button><div><h1>احمد 69</h1><p id="sub">إدارة المشتريات والمخازن · أ.د. علي عبد الله الحاكم</p></div></div></header>
 <div class="wrap"><div id="app"></div></div>
-<script src="d01.js?v=1795975083"></script><script src="d02.js?v=1795975083"></script><script src="d03.js?v=1795975083"></script><script src="d04.js?v=1795975083"></script><script src="d05.js?v=1795975083"></script><script src="d06.js?v=1795975083"></script><script src="d07.js?v=1795975083"></script><script src="d08.js?v=1795975083"></script><script src="d09.js?v=1795975083"></script><script src="d10.js?v=1795975083"></script><script src="d11.js?v=1795975083"></script><script src="d12.js?v=1795975083"></script><script src="d13.js?v=1795975083"></script><script src="d14.js?v=1795975083"></script><script src="d15.js?v=1795975083"></script><script src="d16.js?v=1795975083"></script>
+<script src="d01.js?v=1795976532"></script><script src="d02.js?v=1795976532"></script><script src="d03.js?v=1795976532"></script><script src="d04.js?v=1795976532"></script><script src="d05.js?v=1795976532"></script><script src="d06.js?v=1795976532"></script><script src="d07.js?v=1795976532"></script><script src="d08.js?v=1795976532"></script><script src="d09.js?v=1795976532"></script><script src="d10.js?v=1795976532"></script><script src="d11.js?v=1795976532"></script><script src="d12.js?v=1795976532"></script><script src="d13.js?v=1795976532"></script><script src="d14.js?v=1795976532"></script><script src="d15.js?v=1795976532"></script><script src="d16.js?v=1795976532"></script>
 <script>
 const DATA=Array.from({length:16},(_,i)=>(window.DC||{})[i+1]);
 const KEY="ahmedcombini_v1";
@@ -79,6 +80,7 @@ function home(){
  const done=DATA.filter(d=>d.sections).length;
  let tot=0,n=0;DATA.forEach((d,i)=>{if(d.sections){tot+=prog(i);n++}});
  let h=`<div class="card center"><div class="small">التقدم الكلي</div><div class="score-big">${n?Math.round(tot/n):0}%</div><div class="small">${done} من ${DATA.length} فصل جاهز · الترتيب كما في الكتاب</div></div>`;
+ h+=`<div class="card lec" onclick="goCourse()"><div class="n">😡</div><div class="t"><b>الدكتور على المنهج كله</b><span class="small">8 أسئلة عشوائية من كل الفصول الجاهزة · النجاح من 60% والتفوق من 85%</span></div></div>`;
  DATA.forEach((d,i)=>{
   if(d.sections){const p=prog(i);h+=`<div class="card lec" onclick="goLec(${i})"><div class="n">${i+1}</div><div class="t"><b>${d.title}</b><span class="small">${d.pages} · ${d.quiz.length} سؤال · ${d.recall.length} تسميع</span><div class="bar"><i style="width:${p}%"></i></div></div><div class="pct">${p}%</div></div>`}
   else h+=`<div class="card lec soon"><div class="n">${i+1}</div><div class="t"><b>${d.title}</b><span class="small">${d.pages} · قريباً</span></div></div>`});
@@ -99,39 +101,97 @@ function notes(i){const d=DATA[i],s=st(i);
  h+=`</div><div class="card"><h3>ملاحظاتي</h3><textarea id="nt" placeholder="اكتب ملاحظاتك هنا..." oninput="saveNote(${i},this.value)">${(s.note||"").replace(/</g,"&lt;")}</textarea><div class="small">تُحفظ تلقائياً على جهازك.</div></div>`;
  return h}
 function saveNote(i,v){st(i).note=v;save()}
-/* doctor */
-const LN={
- open:["تفضّل بالجلوس. سنراجع مذاكرتك الآن، ولا تبتسم.","أنا لست غاضباً، هذا هو شكلي المعتاد.","هل أنت مستعد؟ الأسئلة سهلة إن كنت قد ذاكرت."],
- right:["صحيح... لا تتعوّد على هذا المديح.","أحسنت! كنت ستسمع مني الكثير لو أخطأت.","إجابة محترمة. أنا مصدوم مثلك.","حسناً. لكنني ما زلت غير راضٍ.","جيد. اهدأ، لا داعي للتفاخر."],
- wrong:["هذا الاختيار لا علاقة له بالكتاب. هل ذاكرت وأنت نائم؟","هذا ليس خطأً فحسب، بل اختراع جديد في علم المشتريات!","لو عُرضت هذه الإجابة على لجنة العطاءات لألغَوا المناقصة.","الكتاب يقول عكس ذلك. هل فتحته؟","هذه الإجابة أخذت وقتاً وانتهت بالخطأ. إنجاز حقاً."],
- next:["السؤال التالي. اعتدل في جلستك.","تابع، ولا تنظر إليّ هكذا.","سؤال جديد، وفرصة جديدة لترتكب خطأً."],
- melt:["مهلاً... ثلاث إجابات صحيحة متتالية؟ ماذا تفعل؟","أربع متتالية؟! هل فتحت الكتاب تحت الطاولة؟","خمس! لقد غششت! أرني يديك!","ست... ليتصل أحدكم بالإسعاف."],
- angry:["خطآن متتاليان؟ بدأت أغضب! 😤","ثلاثة أخطاء متتالية!! سأجن 🤬","أربعة؟! لا فائدة منك!!! 👹","كل خطأ يقصّر عمري 💀"],
- fin:{top:["نجحت بتفوق. هل تشعر أنك أصبحت جاهزاً؟ أنا سعيد على غير العادة.","نتيجة ممتازة. سأضطر إلى تغيير رأيي فيك قليلاً. 😤"],pass:["نجحت. لا بأس، لكنني لن أقول لك برافو.","نتيجة مقبولة. زد مذاكرتك قليلاً."],low:["هذه نتيجة؟ ارجع إلى الكتاب واقرأه، لا تكتفِ بالتفرج عليه.","مستواك يحتاج إلى دعاء ومذاكرة."],zero:["صفر؟ هذا إنجاز في حد ذاته. عُد غداً."]}};
-const pk=a=>a[Math.floor(Math.random()*a.length)];
-const MOOD=["😡","😠","😐","🙂","😊"],ANG=["😏","😈","🤬","👹","💀"],MELTF=["😳","🤨","😤","🤯","😵‍💫"];
-function doc(i){const d=DATA[i];
- if(!DR){DR={q:shuf(d.quiz).slice(0,10),k:0,mood:1,pts:0,sel:null,lock:false,say:pk(LN.open),done:false,streak:0,wrun:0,face:null,miss:[]}}
- if(DR.done){const r=DR.pts/DR.q.length,c=r>=.85?"top":r>=.6?"pass":r>=.3?"low":"zero";
-  let h=`<div class="card center"><div style="font-size:54px">${r>=.6?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><div class="docbub" style="margin:10px 0">${pk(LN.fin[c])}</div><p class="small">شخصية كوميدية وليست طبيباً حقيقياً، والسخرية على الإجابة فقط.</p>`;
-  if(DR.miss.length){h+=`<h3>ما أخطأت فيه</h3>`;DR.miss.forEach(m=>{h+=`<div class="key"><b>${m.q}</b><br>✅ ${m.o[m.a]}<br><span class="small">${m.w||""}</span></div>`})}
-  return h+`<button class="btn" onclick="DR=null;render()">جولة جديدة</button></div>`}
+/* doctor: يعمل مثل دكتور Jino Lab (بدون صوت) */
+const LGK="ahmed69.lines.v1";let LMEM={};try{LMEM=JSON.parse(localStorage.getItem(LGK)||"{}")}catch(e){LMEM={}}
+function lsave(){try{localStorage.setItem(LGK,JSON.stringify(LMEM))}catch(e){}}
+const rnd=n=>Math.floor(Math.random()*n);
+function gen(cat,O,C,E,fill){
+ const total=O.length*C.length*E.length;let used=LMEM[cat]||[];
+ if(used.length>=total*0.98){used=[];LMEM[cat]=used}
+ const set=new Set(used);const cn=LMEM["n_"+cat]=LMEM["n_"+cat]||{o:[],c:[],e:[]};
+ function mn(a,L){while(a.length<L)a.push(0);const m=Math.min.apply(null,a.slice(0,L));const r=[];for(let x=0;x<L;x++)if(a[x]===m)r.push(x);return r}
+ let i,j,k,key,t=0;
+ do{const po=mn(cn.o,O.length),pc=mn(cn.c,C.length),pe=mn(cn.e,E.length);i=po[rnd(po.length)];j=pc[rnd(pc.length)];k=pe[rnd(pe.length)];key=i+"."+j+"."+k;t++;if(t>20&&set.has(key)){i=rnd(O.length);j=rnd(C.length);k=rnd(E.length);key=i+"."+j+"."+k}}while(t<200&&set.has(key));
+ cn.o[i]++;cn.c[j]++;cn.e[k]++;used.push(key);LMEM[cat]=used;lsave();
+ let o=O[i];if(fill)o=fill(o);
+ const c=C[j];const sep=/[؟!.…]$/.test(c)?" ":". ";
+ return o+" "+c+sep+E[k]}
+const D={
+ open:[["تفضّل بالجلوس.","أهلاً بك في اللجنة،","تعال،","ادخل،","اجلس يا بطل،","هيا،","صباح الخير على هذه المصيبة،","تفضّل،"],
+ ["سأسألك وعليك أن تختار","بدأ الامتحان ولا مجال للهروب","جئت لأكشف مستواك الحقيقي","أسئلتي من الكتاب وحده","ستجيب وأنا أحكم","هذه الجولة ستُظهر مستواك الفعلي","لن أكون رحيماً اليوم","سنرى ما ذاكرته فعلاً"],
+ ["ولا تحاول خداعي.","وعيني عليك.","وإياك والتخمين.","ابدأ وليستر الله.","لا تخذلني.","سنرى من سيحزن منا.","وكن قوياً.","استعن بالله."]],
+ next:[["السؤال التالي.","هيا بنا،","اهدأ،","هل أنت جاهز؟","دورك مرة أخرى،","حسناً،","نواصل؟","ثم ماذا،","ركّز،","انظر،","سؤال جديد،","استعد،"],
+ ["أرني ماذا ستفعل هذه المرة","شدّ حيلك وافتح ذهنك","لن أرحمك فيما هو آتٍ","الأسئلة لن تنتهي من تلقاء نفسها","كل سؤال فرصة لتفرحني أو تفضحنا","لا تنظر في السقف فالإجابة ليست هناك","أنا أنتظر بصبر لا يشبهني","لا تتعجّل ولا تتأخر"],
+ ["ركّز هذه المرة.","ولا تُخطئ.","وأنا هنا أتفرّج.","بلا تخمين.","سنرى.","وإياك أن تستخف بي.","لا تخذلني.","استعن بالله.","وعيني عليك.","أرجو أن تنجح."]],
+ nextm:[["ما زال هناك سؤال؟!","سؤال آخر؟!","مهلاً مهلاً،","لا لا لا، ليس مرة أخرى!","يا ستّار،","لا أحتمل،","أيضاً؟!","أنا أدوخ،","آه،","هل بقي شيء؟!"],
+ ["لا أستطيع المتابعة","قلبي لا يحتمل","رأسي يدور","أعصابي تلفت","أحتاج إلى الجلوس","ركبتاي تصطكّان","لقد أفقدتني السيطرة","أتصبّب عرقاً"],
+ ["أحضروا لي ماءً!","أحضروا لي كرسياً!","اطلبوا الإسعاف!","دعوني أتنفس!","أحضروا لي مروحة!","اسندوني!","ادعوا لي!","لا تتركني الآن!","ما زلت أراقبك!","الله المستعان!"]],
+ right:[["صحيح.","أحسنت.","تمام.","حسناً.","جيد.","أصبت.","انظر،","ما هذا؟","عجباً،","لا لا لا،","هممم،","طيب،","صحيح 😳","هكذا!","ممتاز.","شاطر."],
+ ["الإجابة صحيحة وأنا غير مسرور","أجبت صحيحاً وهذا يقلقني","الكتاب كان معك هذه المرة","هذا المستوى الذي أريده","معلومتك سليمة تماماً","لم أكن أتوقع ذلك","يبدو أنك ذاكرت فعلاً","إجابة محترمة وأنا مصدوم"],
+ ["لكن لا تغتر.","أكمل قبل أن تخطئ.","ما زالت أسئلة أمامك.","لن أقول لك برافو.","وعيني عليك.","لا تظن أنني نسيت أخطاءك.","اهدأ، لا جائزة.","واصل إذن.","ولا تتفاخر.","دع الحظ يكمل معك."]],
+ wrong:[["لا لا لا.","يا للهول.","يا نهار أسود.","مهلاً.","يا إلهي.","انظر.","ما هذا؟","يا خبر.","كلا كلا.","أستغفر الله.","آه.","غلط 😬","اهدأ."],
+ ["هذا الاختيار لا علاقة له بالكتاب","هل ذاكرت وأنت نائم؟","الكتاب يقول عكس ذلك","هذا ليس خطأً فقط بل اختراع جديد","لو عُرضت هذه الإجابة على اللجنة لعقدت اجتماعاً طارئاً","الصواب كان أمامك واخترت الأبعد","هذه إجابة أخذت وقتها ولم تأخذ الصحيح","هل فتحت الكتاب أصلاً؟"],
+ ["ارجع إلى الكتاب.","راجع قبل أن نكمل.","واصل لكن ركّز.","هذا درس مجاني.","سأسامحك هذه المرة.","لا تكررها.","شغّل عقلك.","ومع ذلك أنا أحبك.","سنراجعها في النهاية."]],
+ glee:[["ههههه 😂","ما شاء الله ما شاء الله!","أخطأت أخيراً!","هاها، وقعت!","كنت أنتظر هذه اللحظة 😈","أخيراً غلطة!","الله الله!","يا فرحتي!","بالضبط ما كنت أريده 🤣"],
+ ["غلطة بهذه الجودة تُعلَّق في إطار","اخترت أبعد إجابة عن الحقيقة بالمسطرة","الكتاب كان أمامك وذهبت في الاتجاه المعاكس","هذا مستوى لم أره منذ سنوات","أنا الآن سعيد جداً بسببك","أنا أستمتع بكل ثانية","هذه ستُروى للأجيال القادمة"],
+ ["ذاكر يا عبقري.","لا تحزن، أنا أتسلّى.","ارجع إلى الكتاب وكفّ عن المزاح.","وهذا هو الروست المجاني 🔥","ستتذكرها حتى الامتحان.","هذا درس مدفوع الأجر من حسابي.","ثم نكمل."]],
+ calm:[["هههههه!","هكذا!","كنت أعلم!","رأيت؟","وقعت أخيراً!","هاها!","استرح الآن.","هذا ما كنت أنتظره،","عدنا،","الله!"],
+ ["انتهت المعجزة يا نجم","كنت واثقاً أن الحظ لن يكمل معك","الغش لا يستمر","عُد إلى مستواك الحقيقي","كل ذلك تمثيل ثم تفضحنا بغلطة","السلسلة التي بنيتها انهارت","لا أحد يحتمل أن يصمد هكذا"],
+ ["تعال أوبّخك الآن.","وسنبدأ من جديد.","استعد للروست.","كنت أنتظرك هنا.","لا تحزن فهذا هو الطبيعي.","فلنرجع إلى الواقع.","شدّ حيلك.","الجولة القادمة على حسابك."]],
+ fun:[["🪦 لنودّع الشعلة...","🕯️ انطفأت الشعلة يا جماعة.","⚰️ البقاء لله في ستريك {n}.","😭 ستريك {n} مات اليوم.","🔥➡️🪦 رحمها الله.","🕯️ دقيقة حداد."],
+ ["عاشت {n} فصول وماتت بسبب إجابة واحدة خاطئة","كانت شعلة مجتهدة ولم يستطع أحد حمايتها منك","خسرناها وهي في ريعان شبابها","الذي قتلها ليس الامتحان بل أنت","كانت تستحق مذاكرة أفضل"],
+ ["ستعود الشعلة إذا جئت بـ 85%.","والفصول السابقة ما زالت مفتوحة.","ذاكر ونشعلها من جديد.","العزاء بعد المذاكرة لا قبلها.","ولا تنسَ المراجعة."]]};
+const MO=["مهلاً... {n} إجابات صحيحة متتالية؟","{n} إجابات صحيحة على التوالي!","ما هذا؟ {n} على التوالي!","{n}؟! ماذا تفعل؟","واضح أن {n} إجابات صحيحة ليست صدفة.","هذا هو الرقم {n} صحيحاً على التوالي!"];
+const MC=[
+["بدأت أشك فيك","يحدث شيء غريب هنا","لا أعرف أأصدّق أم أكذّب","هذا فوق المتوقع بصراحة","عيناك صارتا حادتين فجأة","هل تذاكر في السر؟"],
+["هل فتحت الكتاب تحت الطاولة؟","أرى شيئاً غير طبيعي","هذا ليس مستواك الذي أعرفه","هل يهمس لك أحد بالإجابات؟","هل حصلت على الأسئلة من قبل؟"],
+["لقد غششت! أنا أراك!","أرني يديك أولاً!","هل تخفي ورقة في كمّك؟","أكيد توجد سماعة في أذنك!","سأطلب التفتيش حالاً"],
+["لا أصدّق عيني، اطلبوا لي الإسعاف","وقف قلبي ثانية","كاد رأسي أن ينفجر","سأقع من الكرسي","أحضروا لي كوب ماء","يا ربي هل أحلم"],
+["سأترك المهنة وأفتح كشك فول","سأقدّم استقالتي حالاً","سأعود إلى بيع الجرجير في السوق","تعلّمت خمس سنين من أجل هذا؟","لن أستطيع المتابعة بعد اليوم"],
+["هذا ليس طالباً بل محرك بحث يتنفس","أنت ذكاء اصطناعي متنكّر","أنت أينشتاين جاء من المستقبل","هل الكتاب يكلّمك مباشرة؟","أنت خريج قبل أن تبدأ"],
+["أنا أبكي... أمي كانت محقة","دموعي نزلت على لوحة المفاتيح","لا أستطيع أن أتوقف عن الضحك والبكاء","صرت أكلّم الحائط","أنا أخاطب الشاشة وأصرخ"],
+["جُننت رسمياً، سلّموني إلى المستشفى","قولوا للجنة أن تنجح هذا الطالب فوراً","ضعوني في الحجز فقد خرجت الأمور عن السيطرة","خلاص صرت أقول كلاماً بلا معنى","أعلن استسلامي الكامل"]];
+const ME=[["ركّز معي","سنرى أستكمل أم لا","لا تفرح كثيراً","أنا أتابعك","واصل بحذر","هناك شيء غير مضبوط"],["هل ستكمل بهذا المستوى؟","لا تتوقف الآن","نحن في القمة، فلا تسقط","كل سؤال قد يكون الأخير","ليس بعد، لم أستسلم"],["أنا أُخلي مسؤوليتي","هذا خارج صلاحياتي","استدعوا لجنة الأمن","أبلغوا عميد الكلية فوراً","لن أنسى هذا اليوم","لا أحد يصدّقني"]];
+const FINAL={top:["نجحت بتفوق. هل تشعر أنك صرت جاهزاً؟ أنا سعيد على غير العادة.","نتيجة محترمة. لا تجعلها تصيبك بالغرور.","نتيجة ممتازة. سأضطر إلى تغيير رأيي فيك قليلاً. 😤","نجحت بامتياز. الدكتور مسرور، وهذا نادر.","مستواك اليوم عالٍ. لا تنسَ المذاكرة غداً أيضاً.","هذا أداء طالب مجتهد لا طالب يجرّب حظه. 👏","هكذا أنت في الأمان. لكن الامتحان الحقيقي أصعب."],
+ pass:["نجحت... بالكاد. لن أمنحك لقب الفنان.","نجحت، لكن ما زالت هناك ثغرات. اذهب فاسدّها.","نجحت بصعوبة. ناقصك تدعيم. 📝","على الحافة. خطوة خاطئة أخرى وكنت ستسقط.","أداء مقبول، والمقبول لا يجيب الأول.","نجحت. لا تحتفل، ذاكر الأجزاء التي ضاعت."],
+ low:["رسبت. راجع وعُد، ومعك قلم هذه المرة.","هذه النتيجة تحتاج إلى مراجعة جادة لا إلى دعاء.","رسبت. طبيعي، لكل مهنة بداية. 😬 ولكن ذاكر.","نتيجة ضعيفة. الحل ليس الحظ بل الكتاب.","هذه الدرجة ليست نهاية الدنيا بل بداية المذاكرة. 📚","تحتاج إلى جلسة مراجعة كاملة ثم نجرّب."],
+ zero:["هذا ليس امتحاناً بل تمرين على الخطأ بالضبط! ابدأ من جديد.","صفر؟ هذا إنجاز في حد ذاته. عُد غداً.","لم تُصب ولا سؤالاً؟ أحييك على الثبات في الخطأ."]};
+const LG={open:()=>gen("d_open",...D.open),next:h=>h?gen("d_nextm",...D.nextm):gen("d_next",...D.next),doc:c=>gen("d_"+c,...D[c]),glee:()=>gen("d_glee",...D.glee),calm:()=>gen("d_calm",...D.calm),
+ fun:n=>gen("d_fun",D.fun[0],D.fun[1],D.fun[2],o=>o.replace(/\{n\}/g,n)).replace(/\{n\}/g,n),
+ melt:(m,n)=>{const l=Math.min(m,7),e=ME[l<3?0:l<6?1:2];return gen("d_melt"+l,MO,MC[l],e,o=>o.replace("{n}",n))}};
+let _bags={};function bagPick(n,L){const b=_bags[n]=_bags[n]&&_bags[n].length?_bags[n]:shuf(L.map((_,i)=>i));return L[b.pop()]}
+const ANGRY=["😏","😈","🤬","👹","💀"],ANGRY_L=["خطآن متتاليان؟ بدأت أغضب! 😤","ثلاثة أخطاء متتالية!! سأجنّ 🤬","أربعة؟! لا فائدة منك!!! 👹","كل خطأ يقصّر عمري 💀"];
+const MOOD=["😡","😠","😐","🙂","😊"],MELTF=["😳","🤨","😤","🤯","😵‍💫","🤪","😭","🫠"];
+function doc(i){
+ if(i==="C"){if(!DR)DR=newDoc("C")}else if(!DR)DR=newDoc(i);
+ if(DR.done)return docDone(i);
  const it=DR.q[DR.k];
- let h=`<div class="card"><div class="docrow"><div class="docface">${DR.face||MOOD[DR.mood]}</div><div class="docbub">${DR.say}</div></div><div class="small" style="margin-top:6px">سؤال ${DR.k+1}/${DR.q.length}</div><div class="q">${it.q}</div>`;
- it.o.forEach((op,j)=>{let c="opt";if(DR.lock){if(j===it.a)c+=" ok";else if(j===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="docAns(${i},${j})">${op}</button>`});
- if(DR.lock){const ok=DR.sel===it.a;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ صح":"❌ غير صحيح"} ${it.w||""}</div><button class="btn" onclick="docNext(${i})">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
+ let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub">${DR.say}</div></div><div class="small" style="margin-top:6px">سؤال ${DR.k+1}/${DR.q.length}${i==="C"&&it.lid!==undefined?" · "+DATA[it.lid].title:""}</div><div class="q">${it.q}</div>`;
+ it.o.forEach((op,j)=>{let c="opt";if(DR.lock){if(j===it.a)c+=" ok";else if(j===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="docAns('${i}',${j})">${op}</button>`});
+ if(DR.lock){const ok=DR.sel===it.a;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ صح":"❌ غير صحيح"} ${it.w||""}</div><button class="btn" onclick="docNext('${i}')">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
-function docAns(i,j){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=j===it.a;DR.lock=true;DR.sel=j;
- if(ok){DR.pts++;DR.mood=Math.min(4,DR.mood+1);DR.streak++;DR.wrun=0}else{DR.mood=Math.max(0,DR.mood-1);DR.streak=0;DR.wrun++;DR.miss.push(it)}
- DR.face=null;
- if(ok&&DR.streak>=3){const m=Math.min(DR.streak-3,3);DR.say=LN.melt[m];DR.face=MELTF[m]}
- else if(ok)DR.say=pk(LN.right);
- else{DR.face=ANG[Math.min(DR.wrun,5)-1];DR.say=DR.wrun>=2?LN.angry[Math.min(DR.wrun-2,3)]:pk(LN.wrong)}
+function newDoc(i){let q;
+ if(i==="C"){const pool=[];DATA.forEach((d,n)=>{if(d.sections)d.quiz.forEach(x=>pool.push(Object.assign({lid:n},x)))});q=shuf(pool).slice(0,8)}
+ else q=shuf(DATA[i].quiz.map(x=>Object.assign({},x)));
+ return {q:q,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,streak:0,wrun:0,face:null,melt:false,glee:false,miss:[]}}
+function docDone(i){const r=DR.pts/DR.q.length,cat=r>=.85?"top":r>=.6?"pass":r>=.3?"low":"zero",pass=r>=.6,s=st(i);
+ if(!DR.fm)DR.fm=bagPick("fin_"+cat,FINAL[cat]);
+ if(DR.fun===undefined){DR.fun=null;if(i!=="C"){let n=0;for(let k=+i-1;k>=0&&DATA[k].sections&&(st(k).quizBest||0)>=85;k--)n++;if(r<.85&&(s.quizBest||0)<85&&n>=1)DR.fun={n:n,t:LG.fun(n)}}}
+ let h=`<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><p><b>${pct(DR.pts,DR.q.length)}%</b> · أفضل نتيجة: ${s.quizBest}% · المحاولات: ${s.quizAtt}</p><div class="docbub" style="margin:10px 0">${DR.fm}</div>${DR.fun?`<div class="card center" style="background:#1f1d2b;color:#fff;margin:10px 0"><div style="font-size:44px">🪦</div><div class="small" style="color:#fbbf24">ستريك ${DR.fun.n} 🔥 مات</div><div style="margin-top:6px;font-weight:700">${DR.fun.t}</div></div>`:""}<p class="small">شخصية كوميدية وليست طبيباً حقيقياً، والسخرية على الإجابة فقط. النجاح من 60%، والتفوق من 85%.</p><button class="btn" onclick="DR=null;render()">جولة جديدة</button></div>`;
+ if(DR.miss.length){h+=`<div class="card"><b>راجع هذه الأسئلة:</b>`;DR.miss.forEach(m=>{h+=`<div class="key"><b>${m.q}</b><br>✅ ${m.o[m.a]}<br><span class="small">${m.w||""}</span></div>`});h+=`</div>`}
+ return h}
+function docAns(i,j){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=j===it.a;DR.lock=true;DR.sel=j;if(!ok)DR.miss.push(it);
+ const was=DR.streak||0;
+ if(ok){DR.pts++;DR.mood=Math.min(4,DR.mood+1);DR.streak=was+1;DR.wrun=0}else{DR.mood=Math.max(0,DR.mood-1);DR.streak=0;DR.wrun=(DR.wrun||0)+1}
+ DR.say=LG.doc(ok?"right":"wrong");DR.face=null;DR.melt=false;DR.glee=false;
+ if(ok&&DR.streak>=3){const m=Math.min(DR.streak-3,7);DR.say=LG.melt(m,DR.streak);DR.face=MELTF[m];DR.melt=true}
+ else if(!ok){const w=Math.min(DR.wrun,5);DR.face=ANGRY[w-1];DR.glee=true;DR.say=(was>=3?LG.calm()+" ":"")+LG.glee()+" "+LG.doc("wrong");if(w>=2)DR.say=ANGRY_L[Math.min(w-2,3)]+" "+LG.glee()}
  render()}
 function docNext(i){DR.k++;DR.lock=false;DR.sel=null;
  if(DR.k>=DR.q.length){DR.done=true;const s=st(i),p=pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++;save()}
- else{DR.say=pk(LN.next);if(DR.streak<3)DR.face=null}
+ else{DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}
  render();window.scrollTo(0,0)}
+function goCourse(){cur="C";tab="quiz";DR=null;render();window.scrollTo(0,0)}
 /* recall */
 function recall(i){const d=DATA[i],s=st(i);if(!rdeck)rdeck=shuf(d.recall.map((c,k)=>k));
  const done=Object.keys(s.recall).filter(k=>s.recall[k]).length;
@@ -163,6 +223,7 @@ function progView(i){const d=DATA[i],s=st(i);
 function resetProg(i){if(confirm("هل تريد تصفير التقدم؟")){const n=S[i]&&S[i].note;S[i]={read:{},quizBest:0,quizAtt:0,recall:{},note:n||"",err:0,errN:0};save();render()}}
 function render(){const app=$("#app");$("#bk").style.display=cur===null?"none":"";
  if(cur===null){$("#sub").textContent="إدارة المشتريات والمخازن · أ.د. علي عبد الله الحاكم";app.innerHTML=home();return}
+ if(cur==="C"){$("#sub").textContent="الدكتور: المنهج كله";app.innerHTML=doc("C");return}
  $("#sub").textContent=DATA[cur].title;
  let b="";if(tab==="learn")b=learn(cur);else if(tab==="notes")b=notes(cur);else if(tab==="quiz")b=doc(cur);else if(tab==="recall")b=recall(cur);else if(tab==="err")b=err(cur);else b=progView(cur);
  app.innerHTML=tabsHtml()+b}
@@ -173,4 +234,4 @@ render();
  if(p[1]==='err'&&p[2]==='a'){errAns(i,true)}
  if(p[1]==='learn'&&p[2]){const d=document.querySelectorAll('details')[+p[2]];if(d){d.open=true}}})();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js?v=1795975083").then(function(r){r.update()}).catch(function(){});var rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(rl)return;rl=1;if(window.__hadSW)location.reload()});window.__hadSW=!!navigator.serviceWorker.controller}</script></body></html>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js?v=1795976532").then(function(r){r.update()}).catch(function(){});var rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(rl)return;rl=1;if(window.__hadSW)location.reload()});window.__hadSW=!!navigator.serviceWorker.controller}</script></body></html>
