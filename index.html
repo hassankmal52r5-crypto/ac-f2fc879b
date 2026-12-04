@@ -58,7 +58,7 @@ textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:
 <body>
 <header><div class="hrow"><button class="back" id="bk" style="display:none" onclick="goHome()">↩ الرئيسية</button><div><h1>احمد 69</h1><p id="sub">إدارة المشتريات والمخازن · أ.د. علي عبد الله الحاكم</p></div></div></header>
 <div class="wrap"><div id="app"></div></div>
-<script src="d01.js?v=1796000002"></script><script src="d02.js?v=1796000002"></script><script src="d03.js?v=1796000002"></script><script src="d04.js?v=1796000002"></script><script src="d05.js?v=1796000002"></script><script src="d06.js?v=1796000002"></script><script src="d07.js?v=1796000002"></script><script src="d08.js?v=1796000002"></script><script src="d09.js?v=1796000002"></script><script src="d10.js?v=1796000002"></script><script src="d11.js?v=1796000002"></script><script src="d12.js?v=1796000002"></script><script src="d13.js?v=1796000002"></script><script src="d14.js?v=1796000002"></script><script src="d15.js?v=1796000002"></script><script src="d16.js?v=1796000002"></script>
+<script src="d01.js?v=1796000003"></script><script src="d02.js?v=1796000003"></script><script src="d03.js?v=1796000003"></script><script src="d04.js?v=1796000003"></script><script src="d05.js?v=1796000003"></script><script src="d06.js?v=1796000003"></script><script src="d07.js?v=1796000003"></script><script src="d08.js?v=1796000003"></script><script src="d09.js?v=1796000003"></script><script src="d10.js?v=1796000003"></script><script src="d11.js?v=1796000003"></script><script src="d12.js?v=1796000003"></script><script src="d13.js?v=1796000003"></script><script src="d14.js?v=1796000003"></script><script src="d15.js?v=1796000003"></script><script src="d16.js?v=1796000003"></script>
 <script>
 const DATA=Array.from({length:16},(_,i)=>(window.DC||{})[i+1]);
 const KEY="ahmedcombini_v1";
@@ -261,7 +261,10 @@ function stepBack(){
  return false}
 window.__bkSync=function(){var n=H.key();if(n!==last){if(!pop&&last!==null){if(stack[stack.length-1]===n)stack.pop();else{stack.push(last);if(stack.length>60)stack.shift()}}last=n}};
 function guard(){try{history.pushState({g:1},"")}catch(e){}}
-try{history.replaceState({b:1},"");guard()}catch(e){}
+try{history.replaceState({b:1},"")}catch(e){}
+var armed=0,EV=["pointerup","touchend","click","keydown"];
+function arm(){if(armed)return;armed=1;EV.forEach(function(t){removeEventListener(t,arm,true)});guard()}
+EV.forEach(function(t){addEventListener(t,arm,true)});
 addEventListener("popstate",function(){
  var s=history.state;if(s&&s.g)return;
  if(closeTop()||(H.step?H.step():stepBack())){guard();return}
@@ -271,4 +274,4 @@ if(H.wrap)H.wrap(window.__bkSync);
 })();
 
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js?v=1796000002").then(function(r){r.update()}).catch(function(){});var rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(rl)return;rl=1;if(window.__hadSW)location.reload()});window.__hadSW=!!navigator.serviceWorker.controller}</script></body></html>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js?v=1796000003").then(function(r){r.update()}).catch(function(){});var rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(rl)return;rl=1;if(window.__hadSW)location.reload()});window.__hadSW=!!navigator.serviceWorker.controller}</script></body></html>
