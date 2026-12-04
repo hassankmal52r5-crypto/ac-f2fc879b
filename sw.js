@@ -1,6 +1,8 @@
-const C="ahmed-combini-1796000003";
+const C="ahmed-combini-1796000004";
 const FILES=["./", "index.html", "d01.js", "d02.js", "d03.js", "d04.js", "d05.js", "d06.js", "d07.js", "d08.js", "d09.js", "d10.js", "d11.js", "d12.js", "d13.js", "d14.js", "d15.js", "d16.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf("ahmed-combini-")===0&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
-e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match("index.html"))))});
+e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match("index.html"))).then(res=>inj(res,r)))});
+
+function inj(res,req){if(!res||!res.ok||req.mode!=="navigate")return Promise.resolve(res);var ct=res.headers.get("content-type")||"";if(ct.indexOf("text/html")<0)return Promise.resolve(res);return res.text().then(function(t){if(t.indexOf("hk-credit")<0){var c='<div id="hk-credit" style="position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;z-index:99999;direction:ltr;line-height:1.4">Designed by R.t:Hassan kmal</div>',i=t.lastIndexOf("</body>");t=i<0?t+c:t.slice(0,i)+c+t.slice(i)}return new Response(t,{status:res.status,statusText:res.statusText,headers:{"content-type":ct}})})}
